@@ -1,61 +1,54 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
+import "./App.css";
 
+export default function Users() {
+  const [users, setUsers] = useState([]);
 
-function App() {
-  const [quote, setQuote] = useState("Click the button to get a quote");
-  const [author, setAuthor] = useState("");
-  const [id, setid] = useState("");
+  useEffect(() => {
+    const fetchUsers = async () => {
+      try {
+        const response = await fetch(
+          "https://jsonplaceholder.typicode.com/users"
+        );
 
-  const[name, setname] = useState("this is a name before function call");
-  
+        const data = await response.json();
 
+        setUsers(data);
+      } catch (error) {
+        console.error(error);
+      }
+    };
 
-  const getQuote = async () => {
-
-    const response = await fetch(
-      "https://dummyjson.com/quotes/random"
-    );
-
-    const data = await response.json();
-    setid(data.id);
-    setQuote(data.quote);
-    setAuthor(data.author);
-    setname("this is a name after function call");
-    
-  };
+    fetchUsers();
+  }, []);
 
   return (
-    <div
-      style={{
-        minHeight: "100vh",
-        display: "flex",
-        flexDirection: "column",
-        justifyContent: "center",
-        alignItems: "center",
-        padding: "20px",
-      }}
-    >
-      <h1>Random Quote Generator</h1>
+    <div className="container">
+      {users.map((user) => (
+        <div className="card" key={user.id}>
+          <h2>{user.name}</h2>
 
-      <p
-        style={{
-          maxWidth: "600px",
-          textAlign: "center",
-          fontSize: "20px",
-        }}
-      >
-        "{quote}"
-      </p>
+          <p>
+            <strong>Username:</strong> {user.username}
+          </p>
 
-      <h3>{author}</h3>
-      <h2>{id}</h2>
-      <h2>{name}</h2>
+          <p>
+            <strong>Email:</strong> {user.email}
+          </p>
 
-      <button onClick={getQuote}>
-        Get New Quote
-      </button>
+          <p>
+            <strong>Phone:</strong> {user.phone}
+          </p>
+
+          <p>
+            <strong>Website:</strong> {user.website}
+          </p>
+
+          <p>
+            <strong>Company:</strong> {user.company.name}
+          </p>
+        </div>
+      ))}
     </div>
   );
 }
-
-export default App;
