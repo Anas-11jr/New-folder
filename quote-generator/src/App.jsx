@@ -2,13 +2,11 @@ import { useState } from "react";
 
 
 function App() {
+  
+  const[name, setname] = useState("this is a name before function call");
   const [quote, setQuote] = useState("Click the button to get a quote");
   const [author, setAuthor] = useState("");
   const [id, setid] = useState("");
-
-  const[name, setname] = useState("this is a name before function call");
-  
-
 
   const getQuote = async () => {
 
